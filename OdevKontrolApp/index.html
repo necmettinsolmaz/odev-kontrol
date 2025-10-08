@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödev Kontrol Çizelgesi Uygulaması</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>... SINIFI</h1>
+    <h2>... DERSİ ÖDEV KONTROL ÇİZELGESİ</h2>
+    
+    <div id="formContainer">
+        
+        <div id="addHomeworkContainer" class="form-box">
+            <h6>Yeni Ödev Ekle</h6>
+            <input type="text" id="newKonu" placeholder="Konu (örn: 3 Denklemler)">
+            <input type="text" id="newSayfa" placeholder="Sayfa (örn: 20-30)">
+            <button onclick="addHomework()">Ekle</button>
+            <hr style="margin: 15px 0; border-color: #eee;">
+            <select id="homeworkSelectToDelete" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; display: block; margin-bottom: 8px;">
+                <option value="">Seç</option>
+            </select>
+            <button onclick="deleteHomework()" style="background-color: #dc3545; width: 100%;">Sil</button>
+        </div>
+        
+        <div id="addStudentContainer" class="form-box">
+            <h6>Öğrenci Yönetimi</h6>
+            
+            <input type="text" id="newStudentName" placeholder="Yeni Öğrenci Adı">
+            <button onclick="addStudent()">Ekle</button>
+            
+            <hr style="margin: 15px 0; border-color: #eee;">
+            
+            <select id="studentSelectToDelete" style="width: calc(100% - 100px); padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; display: inline-block;">
+                <option value="">Seç</option>
+            </select>
+            <button onclick="deleteStudent()" style="background-color: #dc3545; width: 90px; margin-left: 5px;">Sil</button>
+        </div>
+        
+    </div>
+        <table id="homeworkTable">
+            <thead>
+                <tr>
+                    <th>Konu</th>
+                    <th>Sayfa</th>
+                    <th>Veriliş Tarihi</th>
+                    <th>Kontrol Tarihi</th>
+                    <th>Ali</th>
+                    <th>Tunahan</th>
+                    <th>Yusuf</th>
+                    <th>Ege</th>
+                    <th>Mehmet</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

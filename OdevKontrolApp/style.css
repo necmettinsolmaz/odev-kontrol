@@ -1,0 +1,239 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    /* Kenar boşluğu olmadan tam ekran kullanımı */
+    padding: 0; 
+    margin: 0;
+}
+
+.container {
+    max-width: 1400px; 
+    width: 95%; 
+    margin: 10px auto; /* Üstte ve altta boşluk bırak */
+    background-color: #fff;
+    padding: 15px; 
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* KRİTİK: Hem kapsayıcıda hem de tabloda kaydırma olmalı */
+    overflow-x: auto; 
+    /* Ekranın genişliğini aşan içerikleri kapsayıcı kessin */
+    width: 100%; 
+    box-sizing: border-box; 
+    padding: 10px; /* Kenar boşluğu */
+}
+
+h1, h2 {
+    text-align: center;
+    color: #1a5276;
+}
+h1 {
+    font-size: 1.4em; /* Başlığı küçült */
+}
+h2 {
+    font-size: 1.2em; /* Başlığı küçült */
+    margin-bottom: 25px;
+}
+
+/* YENİ FORM KAPSAYICISI İÇİN STİL */
+#formContainer {
+    display: flex; /* İçindeki elemanları yan yana dizer */
+	justify-content: space-between;
+    gap: 20px; /* Kutular arasında boşluk bırakır */
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+}
+
+/* Form Kutularının Temel Stili */
+.form-box {
+    flex: 1; /* Her kutunun eşit yer kaplamasını sağlar */
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+/* Eski form stillerini genel sınıflara dönüştürdük */
+#addHomeworkContainer, #addStudentContainer {
+    /* Eski display: flex ve gap ayarlarını kaldırdık, çünkü bunları #formContainer yönetiyor */
+    display: block; /* İçindeki elemanları alt alta dizer */
+    gap: 0; /* Artık buna gerek yok */
+    padding: 0; /* İç dolguyu kaldırdık, form-box'a taşıdık */
+    margin-bottom: 0; 
+    border: none; /* Kenarlığı kaldırdık, form-box'a taşıdık */
+    background-color: transparent;
+}
+/* ÖĞRENCİ SİLME KUTUSU DÜZENLEMESİ */
+#addStudentContainer select#studentSelectToDelete {
+    width: calc(100% - 100px); /* 100px butonu çıkar */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: inline-block;
+}
+
+#addStudentContainer button[onclick="deleteStudent()"] {
+    width: 90px;
+    padding: 10px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 5px; /* Select kutusu ile arasında küçük boşluk */
+}
+#addStudentContainer button[onclick="deleteStudent()"]:hover {
+    background-color: #c82333;
+}
+.form-box h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1a5276;
+    font-size: 1em; /* Alt başlığı da küçült */
+    text-align: center;
+}
+
+.form-box input {
+    width: calc(100% - 22px); /* Kapsayıcıya sığması için hesaplama */
+    margin-bottom: 8px; /* Alt alta gelen inputlar arasına boşluk */
+    box-sizing: border-box; /* Padding dahil genişlik hesaplama */
+}
+
+.form-box button {
+    width: 100%;
+    padding: 5px;
+}
+
+/* Formların Genel Stili */
+#addHomeworkContainer, #addStudentContainer {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #fcfcfc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#addHomeworkContainer h3, #addStudentContainer h3 {
+    margin: 0;
+    margin-right: 15px;
+    color: #1a5276;
+    font-size: 1.1em;
+    min-width: 12px;
+}
+
+#addHomeworkContainer input, #addStudentContainer input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1;
+}
+
+#addHomeworkContainer button, #addStudentContainer button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#addHomeworkContainer button:hover, #addStudentContainer button:hover {
+    background-color: #218838;
+}
+
+
+/* TABLO STİLLERİ */
+#homeworkTable {
+    width: 100%;
+    /* KRİTİK AYARLAR */
+    display: block; 
+    overflow-x: auto;
+    /* Mobil uyumluluk için min-width 100% olmalı ki tarayıcı kendi karar versin */
+    min-width: 100%; 
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#homeworkTable th, #homeworkTable td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center; 
+    white-space: nowrap; 
+}
+
+#homeworkTable th {
+    background-color: #1a5276;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#homeworkTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#homeworkTable tbody tr:hover {
+    background-color: #f0f0f0;
+}
+.status-cell {
+    cursor: pointer; 
+    transition: all 0.2s ease;
+
+    box-sizing: border-box;
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    text-align: center;
+    
+    /* İSTENEN KÜÇÜK VE İNCE YAZI AYARLARI */
+    font-size: 0.8em; 
+    font-weight: 500; 
+    
+    background-color: transparent !important; 
+}
+
+.status-cell:hover {
+    filter: brightness(0.98); 
+}
+/* ======================================= */
+/* DURUM RENKLERİ (YAZI VE HAFİF ARKA PLAN) */
+/* ======================================= */
+
+/* Yaptı - Yeşil (Başarılı) */
+.yapti {
+    background-color: #e6ffe6; /* Çok açık yeşil arka plan */
+    color: #008000; /* Koyu yeşil metin */
+	font-weight: bold;
+}
+
+/* Yapmadı/Yapılmadı - Kırmızı (Olumsuz/Hata) */
+.yapmadi, .yapilmadi {
+    background-color: #ffebeb; /* Çok açık kırmızı arka plan */
+    color: #cc0000; /* Koyu kırmızı metin */
+}
+
+/* Eksik - Turuncu (Uyarı/Tamamlanmamış) */
+.eksik {
+    background-color: #fff8e6; /* Çok açık turuncu arka plan */
+    color: #ff8c00; /* Canlı turuncu metin */
+}
+
+/* Gelmedi - Mavi (Nötr/Müdahale Gerektirir) */
+.gelmedi {
+    background-color: #e6f7ff; /* Çok açık mavi arka plan */
+    color: #1e90ff; /* Canlı mavi metin */
+}
+
+/* Kitabı getirmedi - Mor (Özel Hata/Eşsiz) */
+.kitapgetirmedi {
+    background-color: #f3e6ff; /* Çok açık mor arka plan */
+    color: #800080; /* Koyu mor metin */
+    font-weight: bold;
+}
